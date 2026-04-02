@@ -1,0 +1,323 @@
+@font-face {
+    font-family: "Roslindale";
+    src: url(/fonts/Roslindale\ Condensed.woff2);
+}
+
+@font-face {
+    font-family: "SuisseIntl Mono";
+    src: url(/fonts/SuisseIntl\ Mono.woff2);
+}
+
+:root {
+    --bg: #fdfbf0;
+    --fg: #331a1a;
+    --accent: #8c8c8c;
+    --font-serif: "Roslindale", serif;
+    --font-mono: "SuisseIntl Mono", monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    line-height: normal;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(5rem, 10.5vw, 10.5rem);
+    font-weight: 400;
+    letter-spacing: -3px;
+    line-height: 0.8;
+    text-align: left;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    z-index: 1000;
+    font-family: var(--font-mono);
+    color: var(--fg);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+}
+
+nav.nav-light {
+    color: var(--bg);
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 5.8rem;
+    font-weight: 400;
+    letter-spacing: -3px;
+    line-height: 1;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.8rem;
+    line-height: 1;
+}
+
+.nav-links a {
+    font-family: var(--font-mono);
+    text-decoration: none;
+    color: inherit;
+    font-weight: 550;
+    font-size: 0.95rem;
+    letter-spacing: 0.8px;
+}
+
+section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.intro {
+    position: relative;
+    height: 100vh;
+    padding: 0 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.intro-title-part {
+    position: absolute;
+    z-index: 2;
+}
+
+.intro-title-part.part-1 {
+    top: 54%;
+    left: 4rem;
+}
+
+.intro-title-part.part-2 {
+    top: 88%;
+    left: 42%;
+}
+
+.intro-title-part.part-1 h1,
+.intro-title-part.part-2 h1 {
+    font-size: clamp(8rem, 10.5vw, 12rem);
+    letter-spacing: -4px;
+}
+
+.intro-image {
+    position: absolute;
+    top: 48%;
+    left: 54%;
+    transform: translate(-50%, -50%);
+    width: 22vw;
+    aspect-ratio: 0.82/1;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.intro-sidebar {
+    position: absolute;
+    right: 5vw;
+    top: 55%;
+    transform: translateY(-50%);
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: left;
+    z-index: 3;
+}
+
+.intro-sidebar p {
+    font-family: Arial, sans-serif;
+    /* Better fallback for sans-serif look in image */
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.intro-button {
+    background: #ede9d9;
+    border: none;
+    padding: 1rem 1.75rem;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    width: fit-content;
+    color: var(--fg);
+    font-weight: 500;
+}
+
+.divider-line {
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: currentColor;
+    margin: 0 0.5rem;
+    vertical-align: middle;
+}
+
+.spotlight {
+    position: relative;
+    padding: 0 4rem 30vh 4rem;
+}
+
+.spotlight-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.spotlight-sidebar {
+    position: sticky;
+    top: 25vh;
+    width: 48%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 3rem;
+}
+
+.char-container {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+}
+
+.char-spacer {
+    display: inline-block;
+}
+
+.line-container {
+    display: inline-block;
+    width: 100%;
+}
+
+.char {
+    display: inline-block;
+    will-change: transform;
+    transform: translateY(100%);
+}
+
+.spotlight-sidebar p {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--fg);
+    opacity: 0;
+}
+
+.spotlight-sidebar .intro-button {
+    opacity: 0;
+}
+
+.spotlight-title {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.spotlight-title h1 {
+    font-size: clamp(4rem, 6.5vw, 7.5rem);
+    line-height: .85;
+    white-space: nowrap;
+}
+
+.spotlight-line-1 {
+    margin-left: -5%;
+}
+
+.spotlight-line-2 {
+    padding-left: 20%;
+}
+
+
+
+.spotlight-line-2 {
+    padding-left: 15%;
+}
+
+.spotlight-images {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.spotlight-image {
+    position: relative;
+    clip-path: inset(0 20% 0 20%);
+    will-change: transform, clip-path;
+    overflow: hidden;
+}
+
+.outro {
+    height: 100vh;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), url(/assets/outro.webp);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 4rem 10vh 4rem;
+}
+
+.outro-content h1 {
+    font-family: var(--font-serif);
+    color: #fff;
+    font-size: clamp(6rem, 13vw, 13rem);
+    font-weight: 400;
+    line-height: 0.8;
+    letter-spacing: -4px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.outro-line-2 {
+    padding-left: 15%;
+}
+
+.outro-content .char-container {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+}
+
+.outro-content .char {
+    display: inline-block;
+    will-change: transform;
+}
+
+.outro-content span {
+    padding-left: 15%;
+}
